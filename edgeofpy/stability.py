@@ -100,7 +100,7 @@ def lambda_max(data, s_freq, N, trial_len_sec=10, bias_correction=True):
 
     norm_var = np.sqrt(c_var) / c_mean
     lambda_max = np.sqrt(1 - np.sqrt(1 / (1 + N * np.square(norm_var))))
-    
+
     return lambda_max, norm_var, c
 
 

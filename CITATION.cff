@@ -7,18 +7,21 @@ type: software
 title: "edgeofpy: tools for assessing the distance to criticality in brain dynamics"
 abstract: >-
   edgeofpy is a Python package for estimating the distance to criticality in
-  brain dynamics, especially from M/EEG. It covers the edges of activity
-  propagation (neuronal avalanches, power-law exponents, deviation from
-  criticality coefficient, shape collapse, branching ratio), of synchrony
-  (phase lag index, phase lag entropy, pair correlation function, global
-  lability, phase-locking avalanches), of chaos (modified 0-1 chaos test,
-  lambda max) and of the phases of pairwise maximum-entropy (Ising) models.
+  brain dynamics, from M/EEG and spiking recordings. It covers the edges of
+  activity propagation (neuronal avalanches, power-law exponents, deviation
+  from criticality coefficient, shape collapse, branching ratio), of
+  synchrony (phase lag index, phase lag entropy, pair correlation function,
+  global lability, phase-locking avalanches), of chaos (modified 0-1 chaos
+  test), of stability (lambda max) and of the phases of pairwise
+  maximum-entropy (Ising) models, with data-driven event thresholds,
+  phase-randomized surrogates and simulated systems with known critical
+  points.
 authors:
   - given-names: Jordan
     family-names: O'Byrne
     orcid: "https://orcid.org/0000-0002-4924-4220"
-version: 0.2.1
-date-released: "2026-11-17"
+version: 0.3.0
+date-released: "2026-11-30"
 license: Apache-2.0
 repository-code: "https://github.com/jnobyrne/edgeofpy"
 keywords:

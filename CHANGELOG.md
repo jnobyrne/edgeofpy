@@ -7,6 +7,18 @@ change behaviour).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-30
+
+This release adds support for spiking data (`bin_spikes`, population
+thresholds in `detect_avalanches`), a data-driven event threshold
+(`gaussian_threshold`, now the default), phase-randomized surrogates
+(`phase_randomize`), and warnings when fitted exponents reach the limits
+of the power-law fit. `dcc_collapse` now compares the shape-collapse
+exponent with the size and duration exponents, and `lambda_max` moves to a
+new module, `edgeofpy.stability`. The documentation distinguishes sensor
+arrays from models and spiking data when choosing fitting ranges. **Some
+results change**; the items under "Changes that affect results" say which.
+
 ### Changes that affect results
 
 - `detect_avalanches` and `binarized_events`: the default `threshold` is
@@ -298,7 +310,8 @@ change**; the items under "Changes that affect results" say which.
 
 First release on PyPI.
 
-[Unreleased]: https://github.com/jnobyrne/edgeofpy/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/jnobyrne/edgeofpy/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/jnobyrne/edgeofpy/releases/tag/v0.3.0
 [0.2.1]: https://github.com/jnobyrne/edgeofpy/releases/tag/v0.2.1
 [0.2.0]: https://github.com/jnobyrne/edgeofpy/releases/tag/v0.2.0
 [0.1.0]: https://github.com/jnobyrne/edgeofpy/releases/tag/v0.1.0

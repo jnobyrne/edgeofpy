@@ -23,7 +23,8 @@ Package for assessing the distance to criticality in brain dynamics.
 Features
 --------
 - Avalanche criticality measures
-    - Avalanche detection
+    - Avalanche detection, from M/EEG signals or spike times, with a
+      data-driven (Gaussian-fit) event threshold
     - Avalanche distribution plotting
     - Power-law fitting (via `powerlaw <https://github.com/jeffalstott/powerlaw>`_)
     - Deviation from criticality coefficient (DCC)
@@ -32,9 +33,12 @@ Features
     - Branching ratios
     - Susceptibility
     - Fano factor
+    - Phase-randomized surrogates
 
 - Edge of chaos measures
     - 0-1 chaos test
+
+- Distance to instability
     - Lambda max (Dahmen et al., 2019)
 
 - Edge of synchrony measures
