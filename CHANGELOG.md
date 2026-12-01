@@ -7,14 +7,20 @@ change behaviour).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-01
+
+This release adds the distance to criticality of a time series, d2
+(Sooter et al., 2026), to the `stability` module. Results of earlier
+functions do not change.
+
 ### Added
 
-- `d_beta`: the distance to criticality d2 (and d4, d6,
-  ...) of a time series, from the best-fit autoregressive model, following
-  Sooter et al. (2026); with `fit_ar` (Yule-Walker or maximum likelihood,
-  for one series or several segments) and `ar_kl_rate`. Implemented
-  independently from the paper and its supplementary material. Error bars
-  from the maximum-likelihood fit.
+- `d_beta`: the distance to criticality d2 (and d4, d6, ...) of a time
+  series, from the best-fit autoregressive model, following Sooter et al.
+  (2026); with `fit_ar` (Yule-Walker or maximum likelihood, for one series
+  or several segments) and `ar_kl_rate`. Implemented independently from
+  the paper and its supplementary material. Error bars from the
+  maximum-likelihood fit.
 - Worked example: distance to criticality of a time series.
 
 ## [0.3.0] - 2026-11-30
@@ -320,7 +326,8 @@ change**; the items under "Changes that affect results" say which.
 
 First release on PyPI.
 
-[Unreleased]: https://github.com/jnobyrne/edgeofpy/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/jnobyrne/edgeofpy/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/jnobyrne/edgeofpy/releases/tag/v0.4.0
 [0.3.0]: https://github.com/jnobyrne/edgeofpy/releases/tag/v0.3.0
 [0.2.1]: https://github.com/jnobyrne/edgeofpy/releases/tag/v0.2.1
 [0.2.0]: https://github.com/jnobyrne/edgeofpy/releases/tag/v0.2.0

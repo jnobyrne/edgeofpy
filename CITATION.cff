@@ -12,7 +12,8 @@ abstract: >-
   from criticality coefficient, shape collapse, branching ratio), of
   synchrony (phase lag index, phase lag entropy, pair correlation function,
   global lability, phase-locking avalanches), of chaos (modified 0-1 chaos
-  test), of stability (lambda max) and of the phases of pairwise
+  test), of stability (lambda max; distance to criticality d2 of a time
+  series) and of the phases of pairwise
   maximum-entropy (Ising) models, with data-driven event thresholds,
   phase-randomized surrogates and simulated systems with known critical
   points.
@@ -20,8 +21,8 @@ authors:
   - given-names: Jordan
     family-names: O'Byrne
     orcid: "https://orcid.org/0000-0002-4924-4220"
-version: 0.3.0
-date-released: "2026-11-30"
+version: 0.4.0
+date-released: "2026-12-01"
 license: Apache-2.0
 repository-code: "https://github.com/jnobyrne/edgeofpy"
 keywords:
