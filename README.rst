@@ -38,8 +38,9 @@ Features
 - Edge of chaos measures
     - 0-1 chaos test
 
-- Distance to instability
+- Distance to instability and criticality
     - Lambda max (Dahmen et al., 2019)
+    - Distance to criticality of a time series, d2 (Sooter et al., 2026)
 
 - Edge of synchrony measures
     - Pair correlation function (PCF)

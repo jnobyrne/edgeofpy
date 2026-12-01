@@ -32,8 +32,11 @@ a system lies, or how far into one of its sides.
      - Between stable and unstable (diverging) dynamics of the effective
        connectivity; a different transition from the edge of chaos,
        although the two coincide in some network models
-     - Many units, with trials (signals or event counts)
-     - Lambda max: how close the network is to instability (1).
+     - Many units, with trials (lambda max); one time series, e.g. a
+       population spike count (d2)
+     - Lambda max: how close the network is to instability (1). d2:
+       how distinguishable the series is from a critical (scale-invariant)
+       autoregressive model, in bits per time step (0 at criticality).
    * - Synchrony
      - Between incoherent and synchronized oscillations
      - Band-pass filtered signals
@@ -68,6 +71,11 @@ the following limits:
   (:ref:`sphx_glr_auto_examples_plot_04_edge_of_chaos.py`). It is also
   sensitive to measurement noise; :func:`edgeofpy.chaos_pipeline` with
   denoising reduces this.
+- **d2 tracks the effective transition of a finite network.** In a
+  branching network, it is lowest where activity becomes self-sustained,
+  slightly above sigma = 1, and it follows a change of state in short
+  windows (:ref:`sphx_glr_auto_examples_plot_07_distance_to_criticality.py`).
+  It depends on the time bin and the model order.
 - **Lambda max is best used for relative comparisons.** It tracks the true
   value in the mid range, but underestimates it close to 1, and more so when
   only a fraction of the units is recorded

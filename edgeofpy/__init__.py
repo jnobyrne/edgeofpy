@@ -27,7 +27,11 @@ from edgeofpy.chaos import (z1_chaos_test,
                             minmaxsig,
                             schreiber_denoise,
                             )
-from edgeofpy.stability import lambda_max
+from edgeofpy.stability import (lambda_max,
+                                fit_ar,
+                                ar_kl_rate,
+                                d_beta,
+                                )
 from edgeofpy.synchrony import (pcf,
                                 pli,
                                 ple,
@@ -73,7 +77,7 @@ __all__ = [
     # chaos
     'z1_chaos_test', 'chaos_pipeline', 'minmaxsig', 'schreiber_denoise',
     # stability
-    'lambda_max',
+    'lambda_max', 'd_beta', 'fit_ar', 'ar_kl_rate',
     # synchrony
     'pcf', 'pli', 'ple', 'complex_phase_relationship', 'phase_locking',
     'phase_lock_interval', 'global_lability', 'detect_phase_avls',

@@ -12,7 +12,8 @@ of several "edges" at which the brain is thought to operate:
   correlation function (PCF), global lability of synchronization (GLS),
   phase-locking avalanches.
 - **Chaos**: the modified 0-1 chaos test.
-- **Stability**: lambda max, the distance to the edge of linear stability.
+- **Stability**: lambda max, the distance to the edge of linear stability,
+  and d2, the distance of a time series to criticality.
 - **Pairwise maximum-entropy (Ising) models**: model fitting, Metropolis
   sampling and phase diagrams.
 

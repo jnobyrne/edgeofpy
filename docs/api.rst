@@ -49,12 +49,16 @@ Edge-of-chaos measures.
 Stability
 ---------
 
-Distance to instability.
+Distance to instability (lambda max) and distance to criticality of a time
+series (d2).
 
 .. autosummary::
    :toctree: generated/
 
    lambda_max
+   d_beta
+   fit_ar
+   ar_kl_rate
 
 Synchrony
 ---------

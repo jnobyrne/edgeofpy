@@ -7,6 +7,16 @@ change behaviour).
 
 ## [Unreleased]
 
+### Added
+
+- `d_beta`: the distance to criticality d2 (and d4, d6,
+  ...) of a time series, from the best-fit autoregressive model, following
+  Sooter et al. (2026); with `fit_ar` (Yule-Walker or maximum likelihood,
+  for one series or several segments) and `ar_kl_rate`. Implemented
+  independently from the paper and its supplementary material. Error bars
+  from the maximum-likelihood fit.
+- Worked example: distance to criticality of a time series.
+
 ## [0.3.0] - 2026-11-30
 
 This release adds support for spiking data (`bin_spikes`, population
