@@ -155,9 +155,14 @@ def _segments(data):
             raise ValueError('data must be a 1d array or a list of 1d '
                              'arrays (segments).')
         segs = [x]
-    segs = [x - x.mean() for x in segs if x.size]
+    segs = [x for x in segs if x.size]
     if not segs:
         raise ValueError('data is empty.')
+    if not all(np.all(np.isfinite(x)) for x in segs):
+        raise ValueError('data must not contain NaN or infinite values.')
+    segs = [x - x.mean() for x in segs]
+    if not any(np.any(x) for x in segs):
+        raise ValueError('data are constant: an AR model cannot be fitted.')
     return segs
 
 
@@ -342,9 +347,14 @@ def _nearest_critical(phi_a, beta, eps, w):
     mean of ln |1 - phi_B~|**2 over frequencies is 0, so minimizing the KL
     rate (with the optimal noise) amounts to minimizing the mean of
     |1 - phi_B~|**2 / |1 - phi_A~|**2, a quadratic function of phi_B: its
-    minimum on the affine critical set has a closed form. A numerical
-    search is needed only if that minimum has a root inside the unit
-    circle.
+    minimum on the affine critical set has a closed form.
+
+    That minimum is always admissible. The critical conditions mean that
+    1 - phi_B~(z) has a root of multiplicity beta / 2 at z = 1, so it
+    factors as (1 - z)**(beta / 2) Q(z), and Q minimizes a one-step
+    prediction error, for the spectrum |1 - z|**beta / |1 - phi_A~|**2: such
+    prediction-error polynomials have no root inside the unit circle. The
+    numerical search below is only a safeguard against rounding errors.
     """
     n = len(phi_a)
     M, e = _critical_constraints(n, beta)

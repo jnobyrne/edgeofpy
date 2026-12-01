@@ -189,3 +189,83 @@ def test_d2_invalid_arguments(rng, kwargs):
         eop.d_beta(rng.standard_normal(1000), **args)
     with pytest.raises(ValueError):
         eop.fit_ar(rng.standard_normal((2, 100)), 2)
+
+
+def random_stationary_kernel(order, rng):
+    """AR kernel whose characteristic roots all lie outside the unit circle."""
+    roots = []
+    while len(roots) < order:
+        r, th = rng.uniform(1.05, 3), rng.uniform(0, np.pi)
+        if len(roots) <= order - 2 and rng.random() < 0.5:
+            roots += [r * np.exp(1j * th), r * np.exp(-1j * th)]
+        else:
+            roots.append(r * rng.choice([-1, 1]))
+    poly = np.real(np.poly(roots))
+    return -(poly / poly[-1])[::-1][1:]
+
+
+@pytest.mark.parametrize('order, beta', [(3, 2), (5, 2), (5, 4), (8, 6)])
+def test_closed_form_minimum_is_admissible(rng, order, beta):
+    # the shortcut in _nearest_critical relies on this: the minimum of the
+    # quadratic never has a root inside the unit circle, also for a
+    # non-stationary fitted model
+    w = stability._grid()
+    for _ in range(20):
+        phi = random_stationary_kernel(order, rng)
+        for phi_a in (phi, phi * 1.3):
+            phi_c, d = stability._nearest_critical(phi_a, beta, 1e-2, w)
+            # the root at z = 1 has multiplicity beta / 2; numerical root
+            # finding resolves a multiple root only to ~1e-16 ** (2 / beta)
+            assert stability._min_root_modulus(phi_c) >= 1 - 1e-4
+            M, e = stability._critical_constraints(order, beta)
+            np.testing.assert_allclose(M @ phi_c, e, atol=1e-8)
+            assert d >= 0
+
+
+def test_d4_matches_brute_force(rng):
+    # AR(3), beta = 4: the critical set is a line
+    w = stability._grid()
+    M, e = stability._critical_constraints(3, 4)
+    phi0 = np.linalg.lstsq(M, e, rcond=None)[0]
+    direction = np.linalg.svd(M)[2][-1]
+    for _ in range(5):
+        phi_a = random_stationary_kernel(3, rng)
+        brute = min(
+            stability._optimal_sigma_kl(phi_a, phi0 + s * direction, w)[0]
+            for s in np.linspace(-6, 6, 12001)
+            if stability._min_root_modulus(phi0 + s * direction) >= 0.99)
+        assert stability._nearest_critical(phi_a, 4, 1e-2, w)[1] == \
+            pytest.approx(brute, abs=1e-6)
+
+
+def test_d_beta_consistent_with_ar_kl_rate(rng):
+    res = eop.d_beta(ar_series([0.7, 0.15], 20_000, rng), 2)
+    j = eop.ar_kl_rate(res['phi'], res['sigma'], res['phi_critical'],
+                       res['sigma_critical'])
+    assert j == pytest.approx(res['d'], rel=1e-9)
+    # the critical noise level is optimal: any other is farther
+    for f in (0.9, 1.1):
+        assert eop.ar_kl_rate(res['phi'], res['sigma'], res['phi_critical'],
+                              f * res['sigma_critical']) > res['d']
+
+
+def test_d_beta_invariant_to_scale_and_offset(rng):
+    x = ar_series([0.8, -0.1], 10_000, rng)
+    d = eop.d_beta(x, 2)['d']
+    assert eop.d_beta(3.7 * x + 120, 2)['d'] == pytest.approx(d, rel=1e-9)
+
+
+def test_d_beta_segments(rng):
+    x = ar_series([0.6], 5000, rng)
+    assert eop.d_beta([x], 1)['d'] == pytest.approx(eop.d_beta(x, 1)['d'])
+    res = eop.d_beta([x[:2500], x[2500:] + 3], 1, method='mle')
+    assert res['d_se'] > 0
+    assert eop.fit_ar([x[:2500], x[2500:]], 1, method='mle')[
+        'hessian'].shape == (1, 1)
+
+
+@pytest.mark.parametrize('bad', [np.ones(100), np.r_[np.zeros(50), np.nan],
+                                 np.array([])])
+def test_d_beta_invalid_data(bad):
+    with pytest.raises(ValueError):
+        eop.d_beta(bad, 2)
