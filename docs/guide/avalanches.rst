@@ -20,7 +20,8 @@ standard deviations of each channel, above, below or both
 
 By default (``threshold='gaussian'``), the threshold is the amplitude at
 which the signal departs from a Gaussian distribution
-(:func:`edgeofpy.gaussian_threshold`; Shriki et al., 2013). The amplitudes
+(:func:`edgeofpy.gaussian_threshold`), automating the choice of Shriki et
+al. (2013), who placed their threshold by eye. The amplitudes
 of all channels, each z-scored, are pooled, and a Gaussian is fitted to
 their density; the threshold is the amplitude beyond which the density
 stays more than ``tol`` (2 by default) times above the Gaussian. The idea

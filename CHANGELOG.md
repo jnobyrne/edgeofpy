@@ -7,6 +7,27 @@ change behaviour).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-17
+
+First stable release, the version described in the accompanying paper.
+From this release on, changes that break the public interface or change
+results come only with a new major version. Results of earlier functions
+do not change.
+
+### Changed
+
+- `d_beta` and `fit_ar` raise a `ValueError` for data with NaN or infinite
+  values and for constant data, for which no autoregressive model can be
+  fitted.
+
+### Documentation
+
+- `gaussian_threshold`: the `tol` criterion is edgeofpy's automation of
+  the choice of Shriki et al. (2013), who placed their threshold by eye
+  where the amplitude distribution departs from a Gaussian.
+- `d_beta`: why the closed-form nearest critical model is always
+  admissible.
+
 ## [0.4.0] - 2026-12-01
 
 This release adds the distance to criticality of a time series, d2
@@ -326,7 +347,8 @@ change**; the items under "Changes that affect results" say which.
 
 First release on PyPI.
 
-[Unreleased]: https://github.com/jnobyrne/edgeofpy/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/jnobyrne/edgeofpy/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/jnobyrne/edgeofpy/releases/tag/v1.0.0
 [0.4.0]: https://github.com/jnobyrne/edgeofpy/releases/tag/v0.4.0
 [0.3.0]: https://github.com/jnobyrne/edgeofpy/releases/tag/v0.3.0
 [0.2.1]: https://github.com/jnobyrne/edgeofpy/releases/tag/v0.2.1

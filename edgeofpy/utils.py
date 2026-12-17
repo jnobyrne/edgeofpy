@@ -18,7 +18,10 @@ def gaussian_threshold(data, thresh_type='both', tol=2.0, fit_range=6.0,
     A Gaussian is fitted by least squares to their density between
     -`fit_range` and `fit_range` standard deviations. The threshold is the
     smallest amplitude beyond which the density stays more than `tol` times
-    above the Gaussian (Shriki et al., 2013, Fig. 1B).
+    above the Gaussian. This automates the choice of Shriki et al. (2013,
+    Fig. 1B), who fitted a Gaussian to the amplitudes pooled over sensors
+    and subjects and placed the threshold by eye; the `tol` criterion is
+    edgeofpy's.
 
     Parameters
     ----------
