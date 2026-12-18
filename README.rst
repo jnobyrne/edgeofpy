@@ -1,4 +1,4 @@
-**Development Status:** 3 - Alpha. Some features still need to be added and tested.
+**Development Status:** 5 - Production/Stable. The public API follows semantic versioning: breaking changes only in major releases.
 
 ==========
 EDGE OF PY
