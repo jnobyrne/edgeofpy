@@ -7,6 +7,21 @@ change behaviour).
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-18
+
+Metadata release. The code and results are the same as in 1.0.0.
+
+### Changed
+
+- README: the development status is now 5 - Production/Stable, as in the
+  package classifiers.
+
+### Note
+
+- 1.0.1 was tagged on GitHub (and archived on Zenodo) without updating the
+  package version, so it was not published on PyPI. It is otherwise the
+  same as 1.0.2.
+
 ## [1.0.0] - 2026-12-17
 
 First stable release, the version described in the accompanying paper.
@@ -347,7 +362,8 @@ change**; the items under "Changes that affect results" say which.
 
 First release on PyPI.
 
-[Unreleased]: https://github.com/jnobyrne/edgeofpy/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/jnobyrne/edgeofpy/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/jnobyrne/edgeofpy/releases/tag/v1.0.2
 [1.0.0]: https://github.com/jnobyrne/edgeofpy/releases/tag/v1.0.0
 [0.4.0]: https://github.com/jnobyrne/edgeofpy/releases/tag/v0.4.0
 [0.3.0]: https://github.com/jnobyrne/edgeofpy/releases/tag/v0.3.0
